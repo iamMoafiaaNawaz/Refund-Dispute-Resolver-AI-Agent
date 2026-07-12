@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Refund Dispute Resolver — AI Agent</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card {
+    background: #ffffff;
+    width: 480px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 32px;
+  }
+  .header { margin-bottom: 24px; }
+  .header h1 {
+    font-size: 20px;
+    color: #1a1a2e;
+    font-weight: 600;
+  }
+  .header p {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    display: block;
+    margin-bottom: 6px;
+  }
+  textarea {
+    width: 100%;
+    height: 90px;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    resize: none;
+    font-family: inherit;
+  }
+  button {
+    margin-top: 14px;
+    width: 100%;
+    padding: 11px;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: #0f0f1e; }
+  button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+  .result {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f9fafb;
+    border-left: 3px solid #1a1a2e;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #1f2937;
+    display: none;
+    line-height: 1.5;
+  }
+  .result.show { display: block; }
+  .status {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <h1>Refund Dispute Resolver</h1>
+    <p>AI Agent — analyzes orders and resolves refund requests automatically</p>
+  </div>
+
+  <label for="msg">Customer Request</label>
+  <textarea id="msg" placeholder="e.g. Check refund for order ORD789"></textarea>
+
+  <button id="submitBtn" onclick="checkRefund()">Analyze Request</button>
+
+  <div class="result" id="result">
+    <div class="status">Agent Response</div>
+    <div id="resultText"></div>
+  </div>
+</div>
+
+<script>
+async function checkRefund() {
+  const msg = document.getElementById("msg").value.trim();
+  const btn = document.getElementById("submitBtn");
+  const resultBox = document.getElementById("result");
+  const resultText = document.getElementById("resultText");
+
+  if (!msg) return;
+
+  btn.disabled = true;
+  btn.textContent = "Analyzing...";
+  resultBox.classList.remove("show");
+
+  try {
+    const res = await fetch("http://127.0.0.1:8000/check-refund", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg })
+    });
+    const data = await res.json();
+    resultText.textContent = data.final_answer;
+  } catch (err) {
+    resultText.textContent = "⚠️ Could not connect to the backend. Is the API running?";
+  }
+
+  resultBox.classList.add("show");
+  btn.disabled = false;
+  btn.textContent = "Analyze Request";
+}
+</script>
+
+</body>
+</html>
