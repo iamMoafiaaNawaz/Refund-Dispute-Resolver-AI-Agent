@@ -102,3 +102,5 @@ refund-agent/
 - Support human-in-the-loop approval for high-value refunds
 - Connect to a real order management system instead of SQLite
 - <img width="672" height="548" alt="image" src="https://github.com/user-attachments/assets/1fe78fdc-f833-41f9-95e4-c84d1a5cab25" />
+<img width="1282" height="602" alt="image" src="https://github.com/user-attachments/assets/4e7cd844-fe05-486c-8121-4a5be68d7539" />
+
